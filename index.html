@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus Week</title>
+<meta name="description" content="A 7-day experiment with evidence-based ADHD habits">
+<style>
+:root{
+  --bg:#f6f8f8;--surface:#fff;--surface2:#eef3f3;--text:#1b2a2a;--muted:#566767;--line:#d3dede;
+  --accent:#0f766e;--accent-ink:#fff;--accent-soft:#d9f0ec;--focus:#4f46e5;
+  --ok:#0f766e;--okbg:#d3efe9;--half:#92580a;--halfbg:#fbecc8;--skip:#a32d3d;--skipbg:#f8dbe0;
+  --tag-bg-l:91%;--tag-fg-l:26%;--shadow:0 1px 2px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#101818;--surface:#172222;--surface2:#1e2d2d;--text:#e5eeee;--muted:#9bb0b0;--line:#2e4242;
+    --accent:#2dd4bf;--accent-ink:#06201d;--accent-soft:#16413c;--focus:#a5b4fc;
+    --ok:#5eead4;--okbg:#14403b;--half:#f6c76b;--halfbg:#44340f;--skip:#fda4af;--skipbg:#4a1d27;
+    --tag-bg-l:24%;--tag-fg-l:84%;--shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101818;--surface:#172222;--surface2:#1e2d2d;--text:#e5eeee;--muted:#9bb0b0;--line:#2e4242;
+  --accent:#2dd4bf;--accent-ink:#06201d;--accent-soft:#16413c;--focus:#a5b4fc;
+  --ok:#5eead4;--okbg:#14403b;--half:#f6c76b;--halfbg:#44340f;--skip:#fda4af;--skipbg:#4a1d27;
+  --tag-bg-l:24%;--tag-fg-l:84%;--shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+h1,h2,h3{line-height:1.25;margin:0}
+h2{font-size:1.4rem;margin-bottom:12px}
+h3{font-size:1.05rem}
+section{padding:28px 0 8px;scroll-margin-top:64px}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.btn{min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+.btn:hover{background:var(--surface2)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.danger{border-color:var(--skip);color:var(--skip)}
+.btn.sm{min-height:40px;padding:4px 10px}
+input[type=text],input[type=number],input[type=time],input[type=date],select,textarea{
+  min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);width:100%}
+textarea{resize:vertical;min-height:84px}
+label{font-size:.875rem;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hdr{padding:28px 0 12px}
+.hdr h1{font-size:2rem}
+.hdr .sub{margin:4px 0 16px;color:var(--muted)}
+.hdr-grid{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end}
+.hdr-grid .field{min-width:170px}
+.prog{flex:1;min-width:220px}
+.bar{height:12px;background:var(--surface2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;background:var(--accent);width:0}
+.actions{margin-top:14px}
+nav.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:6px;align-items:center}
+nav.top a{white-space:nowrap;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--text);min-height:40px;display:inline-flex;align-items:center}
+nav.top a:hover{background:var(--surface2)}
+nav.top .sp{flex:1}
+details.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0}
+details.card>summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px;display:flex;align-items:center}
+details.card>div{padding:0 16px 14px}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.legend span{padding:2px 10px;border-radius:99px;font-size:.875rem}
+.grid{display:grid;gap:16px}
+.tech-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr))}
+.tool-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+.tcard.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.tcard:not(.active){opacity:.92}
+.tcard h3{margin-right:auto}
+.tcard .top{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.switch{display:inline-flex;align-items:center;gap:8px;min-height:40px;cursor:pointer;font-size:.875rem;color:var(--text)}
+.switch input{width:22px;height:22px;accent-color:var(--accent)}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tag,.ev,.starter{display:inline-block;font-size:.75rem;padding:2px 9px;border-radius:99px;font-weight:600}
+.tag{background:hsl(var(--h) 55% var(--tag-bg-l));color:hsl(var(--h) 55% var(--tag-fg-l))}
+.c-sleep{--h:230}.c-time{--h:195}.c-start{--h:30}.c-attn{--h:160}.c-motiv{--h:330}.c-think{--h:270}.c-body{--h:100}
+.ev{border:1px solid var(--line);background:var(--surface2)}
+.starter{background:var(--accent);color:var(--accent-ink)}
+.tcard p{margin:6px 0}
+.tcard ul{margin:6px 0;padding-left:20px}
+.tcard li{margin:2px 0}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.day{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:4px 2px;border-radius:8px;min-width:0}
+.day.today{background:var(--accent-soft);outline:2px solid var(--accent)}
+.dl{font-size:.7rem;text-align:center;line-height:1.2;color:var(--muted)}
+.day.today .dl{color:var(--text);font-weight:700}
+.cell{min-height:44px;border-radius:8px;border:2px dashed var(--line);background:var(--surface);font-size:1.15rem;font-weight:700;padding:0}
+.cell:disabled{opacity:.45;cursor:not-allowed}
+.cell.s-d{border:2px solid var(--ok);background:var(--okbg);color:var(--ok)}
+.cell.s-m{border:2px solid var(--half);background:var(--halfbg);color:var(--half)}
+.cell.s-s{border:2px solid var(--skip);background:var(--skipbg);color:var(--skip)}
+.cell.derived{cursor:default}
+.mini{display:flex;flex-direction:column;gap:3px}
+.mini button{min-height:40px;font-size:.62rem;border:2px dashed var(--line);background:var(--surface);border-radius:6px;padding:0;line-height:1.1}
+.mini button[aria-pressed=true]{border:2px solid var(--ok);background:var(--okbg);color:var(--ok);font-weight:700}
+.mini button:disabled{opacity:.45;cursor:not-allowed}
+.sub-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}
+.link{font-size:.875rem}
+.list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.list li{display:flex;gap:8px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface2)}
+.list li.done span{text-decoration:line-through;color:var(--muted)}
+.list li span{flex:1;word-break:break-word}
+.list input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
+.timer-disp{font-size:3.4rem;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;margin:6px 0;letter-spacing:.02em}
+.hint{padding:8px 12px;border-radius:8px;background:var(--accent-soft);margin:10px 0}
+.rows{display:grid;gap:10px;margin:10px 0}
+.erow{display:grid;grid-template-columns:1fr 84px 84px 44px;gap:6px;align-items:center}
+.trow{border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:6px;background:var(--surface2)}
+.trow textarea{min-height:60px}
+.slrow{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface2);display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.slrow .dn{font-weight:600;grid-column:1/-1}
+.slrow .dn.today{color:var(--accent)}
+.stat{font-weight:600}
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+td .bar{height:10px;min-width:90px}
+.review-grid{display:grid;gap:12px;margin-bottom:16px}
+.past{display:grid;gap:10px}
+.past .card{padding:12px 16px}
+.disclaimer{border:2px solid var(--half);background:var(--halfbg);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.sources li{margin:8px 0;overflow-wrap:anywhere}
+footer{padding:24px 0 48px}
+#notice{position:fixed;left:12px;bottom:12px;right:12px;max-width:460px;background:var(--halfbg);color:var(--text);border:1px solid var(--half);padding:10px 14px;border-radius:10px;z-index:50;font-size:.9rem}
+#confirm{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
+#confirm[hidden],#notice[hidden]{display:none}
+#confirm .box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;max-width:440px;width:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:520px){
+  .wrap{padding:0 12px}
+  .card{padding:12px}
+  .days{gap:3px}
+  .cell{min-height:42px;font-size:1rem}
+  .dl{font-size:.62rem}
+  .erow{grid-template-columns:1fr 64px 64px 44px}
+  .timer-disp{font-size:2.8rem}
+  .hdr h1{font-size:1.7rem}
+}
+@media print{
+  nav.top,#tools,#past,#howto,.actions,.noprint,.switch,#notice,#confirm,.link,.sub-fields input,button.btn{display:none!important}
+  body{background:#fff;color:#000;font-size:11pt}
+  .tcard:not(.active){display:none}
+  .card,.tcard{box-shadow:none;break-inside:avoid;border-color:#888}
+  .tech-grid{grid-template-columns:1fr 1fr}
+  section{padding-top:12px}
+  textarea{border:1px solid #888;min-height:60px}
+  .bar>i{background:#000!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="wrap hdr" id="top">
+  <h1>Focus Week</h1>
+  <p class="sub">A 7-day experiment with evidence-based ADHD habits</p>
+  <div class="hdr-grid">
+    <div class="field">
+      <label for="weekStart">Week start date</label>
+      <input type="date" id="weekStart">
+    </div>
+    <div class="prog">
+      <label for="overallBar">Week progress: <strong id="overallPct">0%</strong></label>
+      <div class="bar" id="overallBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Week progress"><i id="overallFill"></i></div>
+    </div>
+  </div>
+  <div class="row actions">
+    <button class="btn" data-action="export">Export JSON</button>
+    <button class="btn" data-action="import">Import JSON</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+    <button class="btn danger" data-action="reset">Reset week</button>
+    <button class="btn" data-action="theme" id="themeBtn">Theme</button>
+  </div>
+</header>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap">
+    <a href="#howto">How to use</a>
+    <a href="#techniques">Techniques</a>
+    <a href="#tools">Tools</a>
+    <a href="#review">Week review</a>
+    <a href="#past">Past weeks</a>
+    <a href="#sources">Sources</a>
+  </div>
+</nav>
+
+<main class="wrap">
+<section id="howto">
+  <details class="card" id="howDetails" open>
+    <summary>How to use</summary>
+    <div>
+      <ol>
+        <li>Pick 3 to 5 techniques for this week. Do not start all at once. Add one new skill per week.</li>
+        <li>Each day, tap a day cell. It cycles: empty, then done, then minimal, then skipped, then empty.</li>
+        <li>At the end of the week, do the review. Keep what works. Drop what does not.</li>
+      </ol>
+      <div class="legend" aria-label="Legend">
+        <span class="cell s-d" style="min-height:0;border-width:2px">✓ done</span>
+        <span class="cell s-m" style="min-height:0;border-width:2px">½ minimal version</span>
+        <span class="cell s-s" style="min-height:0;border-width:2px">✗ skipped</span>
+      </div>
+      <p><strong>Minimal version counts. After a missed day, do the minimal version; do not catch up.</strong></p>
+    </div>
+  </details>
+</section>
+
+<section id="techniques">
+  <h2>Techniques</h2>
+  <p class="muted">Switch on the techniques you want to try this week. Cards marked "Starter" are the suggested Week 1 set.</p>
+  <div class="grid tech-grid" id="techGrid"></div>
+</section>
+
+<section id="tools">
+  <h2>Tools</h2>
+  <div class="grid tool-grid">
+    <article class="card" id="tool-timer">
+      <h3>Focus timer <span class="muted small">(Distraction delay)</span></h3>
+      <div class="row" style="margin-top:8px">
+        <label for="baseMin">Base minutes</label>
+        <input type="number" id="baseMin" min="1" max="120" style="width:90px">
+      </div>
+      <div class="timer-disp" id="timerDisp" role="timer" aria-live="off">15:00</div>
+      <div class="row" style="justify-content:center">
+        <button class="btn primary" data-action="t-toggle" id="tToggle">Start</button>
+        <button class="btn" data-action="t-reset">Reset</button>
+      </div>
+      <div id="tResult" hidden class="hint">
+        <p style="margin:0 0 8px"><strong>Time is up.</strong> Did you hold the task for the full block?</p>
+        <div class="row">
+          <button class="btn" data-action="t-yes">Yes, it worked</button>
+          <button class="btn" data-action="t-no">No, not this time</button>
+        </div>
+      </div>
+      <p class="small" style="margin-bottom:0">Blocks finished today: <span class="stat" id="blocksToday">0</span></p>
+      <p class="small muted" style="margin:2px 0 0" id="lastResults"></p>
+      <div id="tHint" class="hint" hidden></div>
+    </article>
+
+    <article class="card" id="tool-parking">
+      <h3>Parking lot</h3>
+      <p class="muted small" style="margin:4px 0 8px">An urge comes? Write 2 words here. Go back to the task. Review the list after the timer.</p>
+      <div class="row" style="flex-wrap:nowrap">
+        <input type="text" id="parkInput" placeholder="Two words, then Enter" aria-label="New parking lot note" maxlength="120">
+        <button class="btn" data-action="park-add">Add</button>
+      </div>
+      <ul class="list" id="parkList"></ul>
+      <div class="row" style="margin-top:10px"><button class="btn sm" data-action="park-clear">Clear reviewed</button></div>
+    </article>
+
+    <article class="card" id="tool-estimate">
+      <h3>Estimate log</h3>
+      <p class="muted small" style="margin:4px 0 8px">Write your estimate before the task. Write the actual time after.</p>
+      <div class="erow small muted" aria-hidden="true"><span>Task</span><span>Est. min</span><span>Actual min</span><span></span></div>
+      <div class="rows" id="estRows"></div>
+      <button class="btn sm" data-action="est-add">Add row</button>
+      <p class="stat" id="estFactor" style="margin-bottom:0">Add some rows to see your error factor.</p>
+      <p class="small muted" id="estSuggest" style="margin-top:2px"></p>
+    </article>
+
+    <article class="card" id="tool-thought">
+      <h3>Thought record</h3>
+      <p class="muted small" style="margin:4px 0 8px">When you postpone a task: situation, automatic thought, realistic thought.</p>
+      <div class="rows" id="thoughtRows"></div>
+      <button class="btn sm" data-action="th-add">Add record</button>
+    </article>
+
+    <article class="card" id="tool-sleep" style="grid-column:1/-1">
+      <h3>Sleep log</h3>
+      <div class="row" style="margin:8px 0">
+        <span>Average morning score: <span class="stat" id="slAvg">-</span></span>
+        <span>Wake time matched the anchor (±15 min): <span class="stat" id="slMatch">0 of 7 days</span></span>
+      </div>
+      <div class="rows" id="sleepRows"></div>
+    </article>
+  </div>
+</section>
+
+<section id="review">
+  <h2>Week review</h2>
+  <div class="review-grid">
+    <div><label for="rv-a">Which technique did I actually use?</label><textarea id="rv-a" data-bind="review.a"></textarea></div>
+    <div><label for="rv-b">What got in the way: a thought, the situation, or an emotion?</label><textarea id="rv-b" data-bind="review.b"></textarea></div>
+    <div><label for="rv-c">What will I try differently next week?</label><textarea id="rv-c" data-bind="review.c"></textarea></div>
+  </div>
+  <div class="card">
+    <h3>Summary</h3>
+    <div class="tbl-wrap" id="summaryWrap"></div>
+    <p class="muted small">A day counts as success if it is done (✓) or minimal (½). Choose Keep or Drop for each technique for next week.</p>
+    <button class="btn primary noprint" data-action="next-week">Start next week</button>
+  </div>
+</section>
+
+<section id="past">
+  <h2>Past weeks</h2>
+  <div class="past" id="pastList"></div>
+</section>
+
+<section id="sources">
+  <h2>Sources and disclaimer</h2>
+  <div class="disclaimer"><strong>This is a self-help tracker, not medical advice and not a replacement for treatment. Talk to your doctor before you change any medication.</strong></div>
+  <ul class="sources">
+    <li>Solanto MV et al. Efficacy of meta-cognitive therapy for adult ADHD. Am J Psychiatry, 2010. <a href="https://doi.org/10.1176/appi.ajp.2009.09081123" target="_blank" rel="noopener noreferrer">https://doi.org/10.1176/appi.ajp.2009.09081123</a></li>
+    <li>Solanto MV. Cognitive-Behavioral Therapy for Adult ADHD: Targeting Executive Dysfunction. Guilford Press, 2011. <a href="https://www.guilford.com/books/Cognitive-Behavioral-Therapy-for-Adult-ADHD/Mary-Solanto/9781462509638" target="_blank" rel="noopener noreferrer">Publisher page</a></li>
+    <li>Ostinelli EG et al. Interventions for ADHD in adults: component network meta-analysis. Lancet Psychiatry, 2025. <a href="https://doi.org/10.1016/S2215-0366(24)00360-2" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/S2215-0366(24)00360-2</a></li>
+    <li>Liu Y et al. Meta-analysis of CBT for adult ADHD. J Affect Disord, 2026. <a href="https://doi.org/10.1016/j.jad.2025.121107" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.jad.2025.121107</a></li>
+    <li>Kim HH, Jung NH. Mindfulness-based interventions for adults with ADHD: meta-analysis. Medicine, 2025. <a href="https://doi.org/10.1097/MD.0000000000044308" target="_blank" rel="noopener noreferrer">https://doi.org/10.1097/MD.0000000000044308</a></li>
+    <li>Breitwieser J, Reinelt T. Implementation intentions in children: meta-analysis. Br J Psychol, 2026. <a href="https://doi.org/10.1111/bjop.70065" target="_blank" rel="noopener noreferrer">https://doi.org/10.1111/bjop.70065</a></li>
+    <li>Solanto MV et al. Group CBT for executive self-management in college students with ADHD. J Atten Disord, 2026. <a href="https://doi.org/10.1177/10870547261457678" target="_blank" rel="noopener noreferrer">https://doi.org/10.1177/10870547261457678</a></li>
+    <li>Barkley RA. Taking Charge of Adult ADHD, 2nd ed. Guilford Press.</li>
+    <li>Safren SA et al. Mastering Your Adult ADHD: Client Workbook. Oxford University Press.</li>
+  </ul>
+  <p class="muted small">Evidence levels are a rough guide based on these sources; most CBT effects were measured as full programs, not single techniques.</p>
+</section>
+</main>
+<footer class="wrap muted small">Your data stays in this browser. Use Export JSON to keep a copy.</footer>
+
+<div id="notice" hidden role="status"></div>
+<div id="confirm" hidden>
+  <div class="box" role="alertdialog" aria-modal="true" aria-labelledby="cfMsg">
+    <p id="cfMsg" style="margin-top:0"></p>
+    <div class="row" style="justify-content:flex-end">
+      <button class="btn" id="cfNo">Cancel</button>
+      <button class="btn primary" id="cfYes">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var KEY='focusWeek.v1';
+var DAYS_LONG=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var DAYS_SHORT=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+var CATS={'Sleep':'c-sleep','Time':'c-time','Starting & finishing':'c-start','Attention':'c-attn','Motivation':'c-motiv','Thinking':'c-think','Body':'c-body'};
+var EVL={Strong:'●●●',Moderate:'●●○',Limited:'●○○'};
+
+var TECHS=[
+{id:'sleep-anchor',name:'Sleep anchor',cat:'Sleep',ev:'Moderate',starter:true,
+ why:'A fixed wake time steadies your body clock. This makes mornings and focus easier.',
+ how:['Pick one wake time and use it every day.','If you went to bed late, still get up at the same time.','Go to bed earlier the next night.','Screens off about 1 hour before bed.']},
+{id:'planner',name:'One planner, three checks',cat:'Time',ev:'Strong',starter:true,
+ why:'Your head is not a safe place for plans. One planner holds everything.',
+ how:['Use one planner for everything. If it is not in the planner, it does not exist.','Do three short checks per day. Tie each one to a routine you already have.','The day counts as ✓ if you do 2 or more checks.']},
+{id:'time-estimate',name:'Time estimate',cat:'Time',ev:'Strong',starter:true,link:['tool-estimate','Open Estimate log'],
+ why:'People with ADHD often misjudge time. Data about your own error helps.',
+ how:['Before a task, write your time estimate.','After the task, write the actual time.','Learn your personal error factor and add a buffer.']},
+{id:'next-step',name:'Next step note',cat:'Starting & finishing',ev:'Strong',starter:true,
+ why:'A clear first action lowers the cost of starting again.',
+ how:['At the end of each work session, spend 60 seconds.','Write the first physical action for next time. Example: "open issue #23 and write the test for the empty string".','Stop while you still know what comes next.']},
+{id:'distraction-delay',name:'Distraction delay',cat:'Attention',ev:'Strong',link:['tool-timer','Open Focus timer'],
+ why:'You do not fight every urge. You delay it and keep working.',
+ how:['Measure how many minutes you can really hold a task. This is your base timer.','Keep a parking lot note. When an urge comes, write 2 words and go back.','Review the parking lot after the timer.','Add 3 to 5 minutes per week if 4 of 5 blocks succeed.','This is not a fixed 25-minute Pomodoro. The length is yours and it grows.']},
+{id:'stimulus-control',name:'Stimulus control',cat:'Attention',ev:'Strong',
+ why:'It is easier to change the room than to win against willpower every time.',
+ how:['Make distraction inconvenient.','Use a separate browser profile for work, without social or video logins.','Use a site blocker during focus blocks.','Keep your phone in another room.']},
+{id:'wip-limit',name:'Limit work in progress',cat:'Starting & finishing',ev:'Moderate',
+ why:'Too many open projects means none are finished.',
+ how:['Choose your day job plus one own project for this week.','Other projects are paused, not failed.']},
+{id:'if-then',name:'If-then plans',cat:'Starting & finishing',ev:'Moderate',
+ why:'A plan with a clear trigger turns a decision into a habit.',
+ how:['Write plans in the form: "If [situation], then I [action]."','Edit the three plans below so they fit your life.','Say each plan aloud 3 times and imagine the situation.']},
+{id:'reward-after',name:'Reward after',cat:'Motivation',ev:'Moderate',
+ why:'A reward after the work helps the brain link effort with a good result.',
+ how:['The fun thing (video, articles) comes after a finished block.','Never before.']},
+{id:'abc-priorities',name:'A / B / C priorities',cat:'Time',ev:'Moderate',
+ why:'Interest is not the same as importance. Ranking helps you choose on purpose.',
+ how:['Mark each task A, B or C.','Start the day with an A task.','Do this even if a B task is more interesting.']},
+{id:'visualize',name:'Visualize the result',cat:'Motivation',ev:'Limited',
+ why:'A concrete picture of the result can make a boring step feel meaningful.',
+ how:['Before you start, spend 30 seconds.','Imagine the concrete long-term result for real people.']},
+{id:'thought-record',name:'Thought record',cat:'Thinking',ev:'Strong',link:['tool-thought','Open Thought record'],
+ why:'Postponing often starts with a thought that sounds true but is not helpful.',
+ how:['When you postpone a task, write the situation.','Write the automatic thought.','Write a realistic thought.','Example: "I will start when I am rested" becomes "I will never be perfectly rested. I can do 10 minutes now."','Example: "I missed two days, the chain is broken" becomes "A chain is 5 of 7 days, not 7 of 7."','Example: "It is only worth doing if I do it fully" becomes "A draft is better than an empty file."']},
+{id:'mindfulness',name:'Mindfulness',cat:'Attention',ev:'Moderate',
+ why:'Training to notice a wandering mind builds the skill you need at work.',
+ how:['Sit for 5 to 10 minutes and follow your breath.','Each time you notice your mind went away, bring it back gently.','Noticing is the exercise.']},
+{id:'movement-break',name:'Movement break',cat:'Body',ev:'Moderate',
+ why:'Movement resets your body. The phone does not.',
+ how:['Between focus blocks, move for 3 to 10 minutes.','Do this instead of picking up the phone.']},
+{id:'bad-day',name:'Bad-day rule',cat:'Starting & finishing',ev:'Moderate',
+ why:'A small step keeps the habit alive. All-or-nothing breaks it.',
+ how:['On a bad day, do a 5 to 10 minute minimal version of the step.','The day counts.']}
+];
+var TECH_BY_ID={};TECHS.forEach(function(t){TECH_BY_ID[t.id]=t});
+
+var DEFAULT_IFTHEN=[
+ 'If it is 9:00 on a workday and my coffee is ready, then I open my next-step note and start the timer.',
+ 'If I skipped yesterday, then today I do the minimal 10-minute version and do not catch up.',
+ 'If I reach for video or social media, then I write it in the parking lot.'];
+
+/* ---------- date helpers ---------- */
+function pad(n){return (n<10?'0':'')+n}
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function parseISO(s){var p=String(s).split('-');return new Date(+p[0],(+p[1])-1,+p[2])}
+function addDays(s,n){var d=parseISO(s);d.setDate(d.getDate()+n);return iso(d)}
+function mondayOf(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());var wd=(x.getDay()+6)%7;x.setDate(x.getDate()-wd);return iso(x)}
+function validISO(s){return typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(parseISO(s).getTime())}
+function fmtShort(s){var d=parseISO(s);return d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]}
+function toMin(t){if(!/^\d{1,2}:\d{2}$/.test(t||''))return null;var p=t.split(':');return (+p[0])*60+(+p[1])}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+/* ---------- state ---------- */
+function emptyMarks(){var m={};TECHS.forEach(function(t){m[t.id]=['','','','','','','']});return m}
+function emptyPlanner(){var p=[];for(var i=0;i<7;i++)p.push([false,false,false]);return p}
+function emptySleep(){var s=[];for(var i=0;i<7;i++)s.push({bed:'',wake:'',wakings:'',score:'',notes:''});return s}
+function defaultState(){
+  var active={},keep={};
+  TECHS.forEach(function(t){active[t.id]=!!t.starter;keep[t.id]=true});
+  return {v:1,theme:'auto',howOpen:true,weekStart:mondayOf(new Date()),active:active,keep:keep,
+    marks:emptyMarks(),planner:emptyPlanner(),
+    settings:{wake:'07:00',pm:'07:15',pmid:'12:45',pe:'21:45'},
+    ifthen:DEFAULT_IFTHEN.slice(),
+    timer:{base:15,blocks:{},results:[]},
+    parking:[],estimates:[],thoughts:[],sleep:emptySleep(),
+    review:{a:'',b:'',c:''},past:[]};
+}
+var state=defaultState();
+var storageWarned=false;
+function warn(msg){
+  if(storageWarned)return;storageWarned=true;
+  var n=document.getElementById('notice');n.textContent=msg;n.hidden=false;
+  setTimeout(function(){n.hidden=true},9000);
+}
+function storageFail(){warn('Saving is not available in this browser. Your changes work now, but they will be lost when you close the page. Use Export JSON to keep a copy.')}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){storageFail()}}
+function sanitize(raw){
+  var d=defaultState();
+  if(!raw||typeof raw!=='object')return d;
+  var s=d;
+  if(raw.theme==='light'||raw.theme==='dark'||raw.theme==='auto')s.theme=raw.theme;
+  if(typeof raw.howOpen==='boolean')s.howOpen=raw.howOpen;
+  if(validISO(raw.weekStart))s.weekStart=raw.weekStart;
+  TECHS.forEach(function(t){
+    if(raw.active&&typeof raw.active[t.id]==='boolean')s.active[t.id]=raw.active[t.id];
+    if(raw.keep&&typeof raw.keep[t.id]==='boolean')s.keep[t.id]=raw.keep[t.id];
+    if(raw.marks&&Array.isArray(raw.marks[t.id])){
+      for(var i=0;i<7;i++){var v=raw.marks[t.id][i];s.marks[t.id][i]=(v==='d'||v==='m'||v==='s')?v:''}
+    }
+  });
+  if(Array.isArray(raw.planner)){for(var i=0;i<7;i++){var r=raw.planner[i];if(Array.isArray(r))for(var j=0;j<3;j++)s.planner[i][j]=!!r[j]}}
+  if(raw.settings&&typeof raw.settings==='object'){['wake','pm','pmid','pe'].forEach(function(k){if(toMin(raw.settings[k])!==null)s.settings[k]=raw.settings[k]})}
+  if(Array.isArray(raw.ifthen)){for(var k=0;k<3;k++)if(typeof raw.ifthen[k]==='string')s.ifthen[k]=raw.ifthen[k]}
+  if(raw.timer&&typeof raw.timer==='object'){
+    var b=+raw.timer.base;if(b>=1&&b<=120)s.timer.base=Math.round(b);
+    if(raw.timer.blocks&&typeof raw.timer.blocks==='object'){Object.keys(raw.timer.blocks).forEach(function(k){if(validISO(k)&&+raw.timer.blocks[k]>0)s.timer.blocks[k]=+raw.timer.blocks[k]})}
+    if(Array.isArray(raw.timer.results))s.timer.results=raw.timer.results.filter(function(x){return x&&validISO(x.date)}).map(function(x){return {date:x.date,ok:!!x.ok}}).slice(-200);
+  }
+  if(Array.isArray(raw.parking))s.parking=raw.parking.filter(function(x){return x&&typeof x.text==='string'}).map(function(x){return {id:String(x.id||uid()),text:x.text,done:!!x.done}});
+  if(Array.isArray(raw.estimates))s.estimates=raw.estimates.filter(function(x){return x&&typeof x==='object'}).map(function(x){return {id:String(x.id||uid()),task:String(x.task||''),est:x.est===''||x.est==null?'':+x.est||'',act:x.act===''||x.act==null?'':+x.act||''}});
+  if(Array.isArray(raw.thoughts))s.thoughts=raw.thoughts.filter(function(x){return x&&typeof x==='object'}).map(function(x){return {id:String(x.id||uid()),date:validISO(x.date)?x.date:iso(new Date()),sit:String(x.sit||''),auto:String(x.auto||''),real:String(x.real||'')}});
+  if(Array.isArray(raw.sleep)){for(var q=0;q<7;q++){var o=raw.sleep[q];if(o&&typeof o==='object'){s.sleep[q]={bed:toMin(o.bed)!==null?o.bed:'',wake:toMin(o.wake)!==null?o.wake:'',wakings:String(o.wakings||''),score:/^[1-5]$/.test(String(o.score))?String(o.score):'',notes:String(o.notes||'')}}}}
+  if(raw.review&&typeof raw.review==='object'){['a','b','c'].forEach(function(k){if(typeof raw.review[k]==='string')s.review[k]=raw.review[k]})}
+  if(Array.isArray(raw.past))s.past=raw.past.filter(function(x){return x&&validISO(x.start)}).map(function(x){return {start:x.start,end:validISO(x.end)?x.end:addDays(x.start,6),pct:+x.pct||0,techs:Array.isArray(x.techs)?x.techs.map(function(t){return {id:String(t.id),name:String(t.name),pct:+t.pct||0}}):[]}});
+  return s;
+}
+function load(){
+  var raw=null;
+  try{raw=localStorage.getItem(KEY)}catch(e){storageFail();return}
+  if(!raw)return;
+  try{state=sanitize(JSON.parse(raw))}catch(e){state=defaultState();warn('Saved data was not readable. Started a fresh week.')}
+}
+
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id)}
+function getByPath(path){var p=path.split('.');var o=state;for(var i=0;i<p.length-1;i++)o=o[p[i]];return [o,p[p.length-1]]}
+function dayInfo(){
+  var out=[],today=iso(new Date());
+  for(var i=0;i<7;i++){var s=addDays(state.weekStart,i);var d=parseISO(s);
+    out.push({iso:s,long:DAYS_LONG[d.getDay()],short:DAYS_SHORT[d.getDay()],num:d.getDate(),mon:fmtShort(s).split(' ')[1],today:s===today})}
+  return out;
+}
+function plannerMark(i){var c=state.planner[i].filter(Boolean).length;return c>=2?'d':(c===1?'m':'')}
+function getMarks(id){
+  if(id==='planner'){var r=[];for(var i=0;i<7;i++)r.push(plannerMark(i));return r}
+  return state.marks[id];
+}
+function stats(id){
+  var m=getMarks(id),d=0,mi=0,s=0;
+  m.forEach(function(v){if(v==='d')d++;else if(v==='m')mi++;else if(v==='s')s++});
+  return {d:d,m:mi,s:s,pct:Math.round((d+mi)/7*100)};
+}
+function activeIds(){return TECHS.filter(function(t){return state.active[t.id]}).map(function(t){return t.id})}
+function overallPct(){
+  var ids=activeIds();if(!ids.length)return 0;
+  var tot=0;ids.forEach(function(id){var s=stats(id);tot+=s.d+s.m});
+  return Math.round(tot/(ids.length*7)*100);
+}
+var GLY={d:'✓',m:'½',s:'✗','':''};
+var TXT={d:'done',m:'minimal version',s:'skipped','':'not marked'};
+
+/* focus restore */
+function focusKey(el){
+  if(!el||!el.dataset||!el.dataset.fk)return null;return el.dataset.fk;
+}
+function restoreFocus(k){
+  if(!k)return;var el=document.querySelector('[data-fk="'+k+'"]');if(el)el.focus();
+}
+
+/* ---------- render: header ---------- */
+function renderHeader(){
+  var p=overallPct();
+  $('overallPct').textContent=p+'%';
+  $('overallFill').style.width=p+'%';
+  $('overallBar').setAttribute('aria-valuenow',String(p));
+  $('weekStart').value=state.weekStart;
+}
+function applyTheme(){
+  var r=document.documentElement;
+  if(state.theme==='light'||state.theme==='dark')r.setAttribute('data-theme',state.theme);else r.removeAttribute('data-theme');
+  var dark=effectiveDark();
+  $('themeBtn').textContent=dark?'Light theme':'Dark theme';
+}
+function effectiveDark(){
+  if(state.theme==='dark')return true;if(state.theme==='light')return false;
+  return !!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+}
+
+/* ---------- render: techniques ---------- */
+function dayRow(t,days){
+  var id=t.id,act=!!state.active[id],h='<div class="days" role="group" aria-label="'+esc(t.name)+' days">';
+  if(id==='planner'){
+    var names=['morning','midday','evening'],lab=['Mor','Mid','Eve'];
+    for(var i=0;i<7;i++){
+      var d=days[i];
+      h+='<div class="day'+(d.today?' today':'')+'"><span class="dl">'+d.short+'<br>'+d.num+'</span><div class="mini">';
+      for(var j=0;j<3;j++){
+        var on=state.planner[i][j];
+        h+='<button type="button" data-action="pl" data-i="'+i+'" data-j="'+j+'" data-fk="pl'+i+'_'+j+'" aria-pressed="'+on+'" aria-label="'+d.long+', planner '+names[j]+' check: '+(on?'done':'not done')+'"'+(act?'':' disabled')+'>'+(on?'✓':lab[j])+'</button>';
+      }
+      var pm=plannerMark(i);
+      h+='</div><span class="dl" aria-label="'+d.long+' planner result: '+TXT[pm]+'">'+(pm?GLY[pm]:'·')+'</span></div>';
+    }
+  }else{
+    for(var k=0;k<7;k++){
+      var dd=days[k],v=state.marks[id][k];
+      h+='<div class="day'+(dd.today?' today':'')+'"><span class="dl">'+dd.short+'<br>'+dd.num+'</span>'+
+        '<button type="button" class="cell'+(v?' s-'+v:'')+'" data-action="cell" data-t="'+id+'" data-i="'+k+'" data-fk="c_'+id+'_'+k+'" aria-label="'+dd.long+', '+esc(t.name.toLowerCase())+': '+TXT[v]+'"'+(act?'':' disabled')+'>'+GLY[v]+'</button></div>';
+    }
+  }
+  return h+'</div>';
+}
+function extras(t){
+  var id=t.id,act=!!state.active[id],dis=act?'':' disabled',h='';
+  if(id==='sleep-anchor'){
+    h+='<div class="sub-fields"><div><label for="set-wake">Wake time</label><input type="time" id="set-wake" data-bind="settings.wake" value="'+esc(state.settings.wake)+'"'+dis+'></div></div>';
+  }else if(id==='planner'){
+    h+='<div class="sub-fields">'+
+      '<div><label for="set-pm">Morning (after first coffee)</label><input type="time" id="set-pm" data-bind="settings.pm" value="'+esc(state.settings.pm)+'"'+dis+'></div>'+
+      '<div><label for="set-pmid">Midday</label><input type="time" id="set-pmid" data-bind="settings.pmid" value="'+esc(state.settings.pmid)+'"'+dis+'></div>'+
+      '<div><label for="set-pe">Evening (before screens off)</label><input type="time" id="set-pe" data-bind="settings.pe" value="'+esc(state.settings.pe)+'"'+dis+'></div></div>';
+  }else if(id==='if-then'){
+    h+='<div class="rows">';
+    for(var i=0;i<3;i++)h+='<div><label for="ift'+i+'">Plan '+(i+1)+'</label><textarea id="ift'+i+'" data-bind="ifthen.'+i+'"'+dis+'>'+esc(state.ifthen[i])+'</textarea></div>';
+    h+='</div>';
+  }
+  if(t.link)h+='<p class="link"><a href="#'+t.link[0]+'">'+esc(t.link[1])+'</a></p>';
+  return h;
+}
+function renderTechniques(){
+  var fk=focusKey(document.activeElement);
+  var days=dayInfo(),h='';
+  TECHS.forEach(function(t){
+    var act=!!state.active[t.id];
+    h+='<article class="card tcard'+(act?' active':'')+'" id="tech-'+t.id+'">'+
+      '<div class="top"><h3>'+esc(t.name)+'</h3>'+
+      '<label class="switch"><input type="checkbox" data-action="toggle" data-t="'+t.id+'" data-fk="tg_'+t.id+'"'+(act?' checked':'')+'> Active this week</label></div>'+
+      '<div class="badges"><span class="tag '+CATS[t.cat]+'">'+esc(t.cat)+'</span>'+
+      '<span class="ev" title="Evidence level">'+EVL[t.ev]+' '+t.ev+' evidence</span>'+
+      (t.starter?'<span class="starter">Starter</span>':'')+'</div>'+
+      '<p><strong>Why:</strong> '+esc(t.why)+'</p>'+
+      '<p style="margin-bottom:0"><strong>How:</strong></p><ul>'+t.how.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
+      extras(t)+dayRow(t,days)+'</article>';
+  });
+  $('techGrid').innerHTML=h;
+  restoreFocus(fk);
+}
+
+/* ---------- render: review ---------- */
+function renderReview(){
+  var ids=activeIds(),h;
+  if(!ids.length){$('summaryWrap').innerHTML='<p class="muted">No active techniques. Switch some on above.</p>';return}
+  h='<table><thead><tr><th>Technique</th><th>Done</th><th>Minimal</th><th>Skipped</th><th>Success</th><th>Next week</th></tr></thead><tbody>';
+  ids.forEach(function(id){
+    var t=TECH_BY_ID[id],s=stats(id),keep=state.keep[id]!==false;
+    h+='<tr><td>'+esc(t.name)+'</td><td>'+s.d+'</td><td>'+s.m+'</td><td>'+s.s+'</td>'+
+      '<td><div>'+s.pct+'%</div><div class="bar" aria-hidden="true"><i style="width:'+s.pct+'%"></i></div></td>'+
+      '<td><button type="button" class="btn sm" data-action="keep" data-t="'+id+'" data-fk="kp_'+id+'" aria-pressed="'+keep+'" aria-label="'+esc(t.name)+': '+(keep?'keep':'drop')+' next week. Tap to change.">'+(keep?'Keep':'Drop')+'</button></td></tr>';
+  });
+  $('summaryWrap').innerHTML=h+'</tbody></table>';
+}
+function renderPast(){
+  var el=$('pastList');
+  if(!state.past.length){el.innerHTML='<p class="muted">No archived weeks yet. Use "Start next week" in the review to archive this one.</p>';return}
+  el.innerHTML=state.past.slice().reverse().map(function(w){
+    var top=w.techs.slice().sort(function(a,b){return b.pct-a.pct}).slice(0,3).map(function(t){return esc(t.name)+' ('+t.pct+'%)'}).join(', ')||'none';
+    return '<div class="card"><strong>'+fmtShort(w.start)+' to '+fmtShort(w.end)+' '+parseISO(w.end).getFullYear()+'</strong> &middot; overall '+w.pct+'%<div class="small muted">Top techniques: '+top+'</div></div>';
+  }).join('');
+}
+function refreshProgress(){renderHeader();renderReview()}
+
+/* ---------- tools: timer ---------- */
+var tm={running:false,remaining:0,end:0,iv:null,pending:false,ctx:null};
+function fmt(sec){sec=Math.max(0,Math.ceil(sec));return pad(Math.floor(sec/60))+':'+pad(sec%60)}
+function timerRender(){
+  $('timerDisp').textContent=fmt(tm.remaining);
+  $('tToggle').textContent=tm.running?'Pause':'Start';
+  document.title=tm.running?fmt(tm.remaining)+' - Focus Week':'Focus Week';
+  $('tResult').hidden=!tm.pending;
+}
+function tToday(){return iso(new Date())}
+function timerStats(){
+  $('blocksToday').textContent=String(state.timer.blocks[tToday()]||0);
+  var last=state.timer.results.slice(-5),ok=last.filter(function(x){return x.ok}).length;
+  $('lastResults').textContent=last.length?('Last '+last.length+' blocks: '+ok+' succeeded.'):'';
+  var hint=$('tHint');
+  if(last.length===5&&ok>=4){
+    hint.hidden=false;
+    hint.innerHTML=ok+' of last 5 succeeded &rarr; try +3 min. <button type="button" class="btn sm" data-action="t-plus">Set base to '+(state.timer.base+3)+' min</button>';
+  }else hint.hidden=true;
+}
+function beep(){
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    if(!tm.ctx)tm.ctx=new AC();
+    var c=tm.ctx;if(c.state==='suspended')c.resume();
+    [0,0.5].forEach(function(off){
+      var o=c.createOscillator(),g=c.createGain(),t0=c.currentTime+off;
+      o.type='sine';o.frequency.value=660;o.connect(g);g.connect(c.destination);
+      g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.15,t0+0.05);g.gain.exponentialRampToValueAtTime(0.0001,t0+0.6);
+      o.start(t0);o.stop(t0+0.65);
+    });
+  }catch(e){}
+}
+function tick(){
+  var left=(tm.end-Date.now())/1000;
+  if(left<=0){
+    clearInterval(tm.iv);tm.iv=null;tm.running=false;tm.remaining=0;tm.pending=true;
+    var d=tToday();state.timer.blocks[d]=(state.timer.blocks[d]||0)+1;save();
+    beep();timerStats();timerRender();
+    var b=$('tResult').querySelector('button');if(b)b.focus();
+    return;
+  }
+  tm.remaining=left;timerRender();
+}
+function timerStart(){
+  if(tm.running)return;
+  if(tm.remaining<=0)tm.remaining=state.timer.base*60;
+  tm.pending=false;
+  if(!tm.ctx){try{var AC=window.AudioContext||window.webkitAudioContext;if(AC)tm.ctx=new AC()}catch(e){}}
+  tm.running=true;tm.end=Date.now()+tm.remaining*1000;
+  tm.iv=setInterval(tick,250);timerRender();
+}
+function timerPause(){
+  if(!tm.running)return;
+  tm.remaining=Math.max(0,(tm.end-Date.now())/1000);
+  clearInterval(tm.iv);tm.iv=null;tm.running=false;timerRender();
+}
+function timerReset(){
+  clearInterval(tm.iv);tm.iv=null;tm.running=false;tm.pending=false;
+  tm.remaining=state.timer.base*60;timerRender();
+}
+function timerResult(ok){
+  state.timer.results.push({date:tToday(),ok:ok});
+  state.timer.results=state.timer.results.slice(-200);
+  tm.pending=false;save();timerStats();timerRender();
+  tm.remaining=state.timer.base*60;timerRender();
+}
+
+/* ---------- tools: parking ---------- */
+function renderParking(){
+  var el=$('parkList');
+  if(!state.parking.length){el.innerHTML='<li class="muted">Nothing parked.</li>';return}
+  el.innerHTML=state.parking.map(function(p){
+    return '<li class="'+(p.done?'done':'')+'"><input type="checkbox" data-action="park-chk" data-id="'+p.id+'" '+(p.done?'checked ':'')+'aria-label="Reviewed: '+esc(p.text)+'"><span>'+esc(p.text)+'</span><button type="button" class="btn sm" data-action="park-del" data-id="'+p.id+'" aria-label="Delete: '+esc(p.text)+'">Delete</button></li>';
+  }).join('');
+}
+function parkAdd(){
+  var inp=$('parkInput'),v=inp.value.trim();
+  if(!v)return;
+  state.parking.push({id:uid(),text:v,done:false});inp.value='';save();renderParking();inp.focus();
+}
+
+/* ---------- tools: estimates ---------- */
+function renderEst(focusId){
+  $('estRows').innerHTML=state.estimates.map(function(r){
+    return '<div class="erow" data-id="'+r.id+'"><input type="text" data-est="task" aria-label="Task" value="'+esc(r.task)+'" placeholder="Task">'+
+      '<input type="number" min="0" step="1" inputmode="numeric" data-est="est" aria-label="Estimate in minutes" value="'+esc(r.est)+'">'+
+      '<input type="number" min="0" step="1" inputmode="numeric" data-est="act" aria-label="Actual minutes" value="'+esc(r.act)+'">'+
+      '<button type="button" class="btn sm" data-action="est-del" data-id="'+r.id+'" aria-label="Delete row" style="padding:0">✕</button></div>';
+  }).join('');
+  estStats();
+  if(focusId){var e=$('estRows').querySelector('[data-id="'+focusId+'"] input');if(e)e.focus()}
+}
+function estStats(){
+  var rs=state.estimates.filter(function(r){return +r.est>0&&+r.act>0});
+  if(!rs.length){$('estFactor').textContent='Add rows with both numbers to see your error factor.';$('estSuggest').textContent='';return}
+  var sum=0;rs.forEach(function(r){sum+=r.act/r.est});
+  var f=sum/rs.length;
+  $('estFactor').textContent='Your error factor: ×'+f.toFixed(1)+' (from '+rs.length+' task'+(rs.length>1?'s':'')+')';
+  var pct=Math.round((f-1)*100);
+  $('estSuggest').textContent=pct>0?('Plan with a buffer of +'+pct+'%.'):'Your estimates are close or high. No extra buffer is needed.';
+}
+
+/* ---------- tools: thoughts ---------- */
+function renderThoughts(focusId){
+  var el=$('thoughtRows');
+  if(!state.thoughts.length){el.innerHTML='<p class="muted small" style="margin:0">No records yet.</p>';return}
+  el.innerHTML=state.thoughts.map(function(r,i){
+    return '<div class="trow" data-id="'+r.id+'"><div class="row" style="justify-content:space-between"><strong class="small">'+esc(fmtShort(r.date))+'</strong><button type="button" class="btn sm" data-action="th-del" data-id="'+r.id+'" aria-label="Delete record '+(i+1)+'">Delete</button></div>'+
+      '<label>Situation<textarea data-th="sit">'+esc(r.sit)+'</textarea></label>'+
+      '<label>Automatic thought<textarea data-th="auto">'+esc(r.auto)+'</textarea></label>'+
+      '<label>Realistic thought<textarea data-th="real">'+esc(r.real)+'</textarea></label></div>';
+  }).join('');
+  if(focusId){var e=el.querySelector('[data-id="'+focusId+'"] textarea');if(e)e.focus()}
+}
+
+/* ---------- tools: sleep ---------- */
+function renderSleep(){
+  var days=dayInfo(),h='';
+  for(var i=0;i<7;i++){
+    var d=days[i],s=state.sleep[i];
+    h+='<div class="slrow" data-i="'+i+'"><div class="dn'+(d.today?' today':'')+'">'+d.long+', '+d.num+' '+d.mon+(d.today?' (today)':'')+'</div>'+
+      '<label>Bed time<input type="time" data-sl="bed" value="'+esc(s.bed)+'"></label>'+
+      '<label>Wake time<input type="time" data-sl="wake" value="'+esc(s.wake)+'"></label>'+
+      '<label>Morning score<select data-sl="score"><option value="">-</option>'+[1,2,3,4,5].map(function(n){return '<option value="'+n+'"'+(s.score===String(n)?' selected':'')+'>'+n+'</option>'}).join('')+'</select></label>'+
+      '<label>Night wakings<input type="text" data-sl="wakings" value="'+esc(s.wakings)+'" placeholder="e.g. 2 times"></label>'+
+      '<label style="grid-column:1/-1">Notes<input type="text" data-sl="notes" value="'+esc(s.notes)+'"></label></div>';
+  }
+  $('sleepRows').innerHTML=h;
+  sleepStats();
+}
+function sleepStats(){
+  var sc=state.sleep.filter(function(s){return s.score}).map(function(s){return +s.score});
+  $('slAvg').textContent=sc.length?(sc.reduce(function(a,b){return a+b},0)/sc.length).toFixed(1)+' of 5':'-';
+  var a=toMin(state.settings.wake),n=0;
+  if(a!==null)state.sleep.forEach(function(s){var w=toMin(s.wake);if(w!==null&&Math.abs(w-a)<=15)n++});
+  $('slMatch').textContent=n+' of 7 days (anchor '+state.settings.wake+')';
+}
+
+/* ---------- confirm ---------- */
+var cfYes=null,cfPrevFocus=null;
+function askConfirm(msg,yesLabel,onYes){
+  cfYes=onYes;cfPrevFocus=document.activeElement;
+  $('cfMsg').textContent=msg;$('cfYes').textContent=yesLabel||'Confirm';
+  $('confirm').hidden=false;$('cfNo').focus();
+}
+function closeConfirm(){
+  $('confirm').hidden=true;cfYes=null;
+  if(cfPrevFocus&&cfPrevFocus.focus)cfPrevFocus.focus();
+}
+
+/* ---------- week actions ---------- */
+function clearWeek(){
+  state.marks=emptyMarks();state.planner=emptyPlanner();state.sleep=emptySleep();state.review={a:'',b:'',c:''};
+}
+function renderAll(){
+  applyTheme();renderHeader();renderTechniques();renderReview();renderPast();
+  renderParking();renderEst();renderThoughts();renderSleep();
+  $('baseMin').value=state.timer.base;
+  ['a','b','c'].forEach(function(k){$('rv-'+k).value=state.review[k]});
+  $('howDetails').open=!!state.howOpen;
+  if(!tm.running&&!tm.pending)tm.remaining=state.timer.base*60;
+  timerStats();timerRender();
+}
+function nextWeek(){
+  var ids=activeIds();
+  state.past.push({start:state.weekStart,end:addDays(state.weekStart,6),pct:overallPct(),
+    techs:ids.map(function(id){return {id:id,name:TECH_BY_ID[id].name,pct:stats(id).pct}})});
+  ids.forEach(function(id){if(state.keep[id]===false)state.active[id]=false});
+  TECHS.forEach(function(t){state.keep[t.id]=true});
+  state.weekStart=addDays(state.weekStart,7);
+  clearWeek();save();renderAll();
+  window.scrollTo({top:0});
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-action]');if(!b)return;
+  var a=b.dataset.action,id=b.dataset.t;
+  switch(a){
+    case 'cell':
+      var i=+b.dataset.i,order=['','d','m','s'],cur=order.indexOf(state.marks[id][i]);
+      state.marks[id][i]=order[(cur+1)%4];save();renderTechniques();refreshProgress();break;
+    case 'pl':
+      var di=+b.dataset.i,dj=+b.dataset.j;state.planner[di][dj]=!state.planner[di][dj];save();renderTechniques();refreshProgress();break;
+    case 'keep':
+      state.keep[id]=!(state.keep[id]!==false);save();renderReview();restoreFocus('kp_'+id);break;
+    case 'export':doExport();break;
+    case 'import':$('importFile').click();break;
+    case 'reset':
+      askConfirm('Reset this week? This clears all day marks, planner checks, the sleep log and the review notes. Your technique choices and past weeks stay.','Reset week',function(){clearWeek();save();renderAll()});break;
+    case 'theme':state.theme=effectiveDark()?'light':'dark';save();applyTheme();break;
+    case 't-toggle':tm.running?timerPause():timerStart();break;
+    case 't-reset':timerReset();break;
+    case 't-yes':timerResult(true);break;
+    case 't-no':timerResult(false);break;
+    case 't-plus':state.timer.base=Math.min(120,state.timer.base+3);$('baseMin').value=state.timer.base;if(!tm.running)tm.remaining=state.timer.base*60;save();timerRender();break;
+    case 'park-add':parkAdd();break;
+    case 'park-del':state.parking=state.parking.filter(function(p){return p.id!==b.dataset.id});save();renderParking();break;
+    case 'park-clear':state.parking=state.parking.filter(function(p){return !p.done});save();renderParking();break;
+    case 'est-add':var n={id:uid(),task:'',est:'',act:''};state.estimates.push(n);save();renderEst(n.id);break;
+    case 'est-del':state.estimates=state.estimates.filter(function(r){return r.id!==b.dataset.id});save();renderEst();break;
+    case 'th-add':var th={id:uid(),date:iso(new Date()),sit:'',auto:'',real:''};state.thoughts.unshift(th);save();renderThoughts(th.id);break;
+    case 'th-del':state.thoughts=state.thoughts.filter(function(r){return r.id!==b.dataset.id});save();renderThoughts();break;
+    case 'next-week':
+      askConfirm('Start next week? This saves the current week to Past weeks, clears the day marks, and keeps only the techniques marked Keep. Your if-then plans stay.','Start next week',nextWeek);break;
+  }
+});
+document.addEventListener('change',function(e){
+  var t=e.target;
+  if(t.dataset&&t.dataset.action==='toggle'){
+    state.active[t.dataset.t]=t.checked;save();renderTechniques();refreshProgress();return;
+  }
+  if(t.dataset&&t.dataset.action==='park-chk'){
+    state.parking.forEach(function(p){if(p.id===t.dataset.id)p.done=t.checked});save();renderParking();return;
+  }
+  if(t.id==='weekStart'){
+    if(validISO(t.value)){state.weekStart=t.value;save();renderAll()}else t.value=state.weekStart;
+  }
+  if(t.id==='importFile'){doImport(t)}
+});
+document.addEventListener('input',function(e){
+  var t=e.target;
+  if(t.dataset&&t.dataset.bind){
+    var pr=getByPath(t.dataset.bind);
+    if(t.type==='time'&&toMin(t.value)===null)return;
+    pr[0][pr[1]]=t.value;save();
+    if(t.dataset.bind==='settings.wake')sleepStats();
+    return;
+  }
+  if(t.id==='baseMin'){
+    var v=Math.round(+t.value);
+    if(v>=1&&v<=120){state.timer.base=v;save();if(!tm.running&&!tm.pending){tm.remaining=v*60;timerRender()}}
+    return;
+  }
+  var row;
+  if(t.dataset&&t.dataset.est&&(row=t.closest('.erow'))){
+    var r=state.estimates.filter(function(x){return x.id===row.dataset.id})[0];
+    if(r){r[t.dataset.est]=t.dataset.est==='task'?t.value:(t.value===''?'':+t.value);save();estStats()}
+    return;
+  }
+  if(t.dataset&&t.dataset.th&&(row=t.closest('.trow'))){
+    var q=state.thoughts.filter(function(x){return x.id===row.dataset.id})[0];
+    if(q){q[t.dataset.th]=t.value;save()}
+    return;
+  }
+  if(t.dataset&&t.dataset.sl&&(row=t.closest('.slrow'))){
+    var s=state.sleep[+row.dataset.i];
+    if(s){s[t.dataset.sl]=t.value;save();sleepStats()}
+  }
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&e.target.id==='parkInput'){e.preventDefault();parkAdd()}
+  if(e.key==='Escape'&&!$('confirm').hidden)closeConfirm();
+});
+$('howDetails').addEventListener('toggle',function(){state.howOpen=this.open;save()});
+$('cfNo').addEventListener('click',closeConfirm);
+$('cfYes').addEventListener('click',function(){var f=cfYes;closeConfirm();if(f)f()});
+if(window.matchMedia){
+  try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)}catch(e){}
+}
+
+/* ---------- export / import ---------- */
+function doExport(){
+  try{
+    var blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+    var url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='focus-week-'+state.weekStart+'.json';
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(url)},1000);
+  }catch(e){warn('Export failed in this browser.')}
+}
+function doImport(input){
+  var f=input.files&&input.files[0];if(!f)return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    var parsed;
+    try{parsed=JSON.parse(String(rd.result))}catch(e){warn('That file is not valid JSON.');input.value='';return}
+    if(!parsed||typeof parsed!=='object'||Array.isArray(parsed)){warn('That file does not look like a Focus Week export.');input.value='';return}
+    askConfirm('Import this file? It replaces all data in this tracker.','Import',function(){state=sanitize(parsed);save();renderAll()});
+    input.value='';
+  };
+  rd.onerror=function(){warn('Could not read the file.')};
+  rd.readAsText(f);
+}
+
+/* ---------- init ---------- */
+load();
+renderAll();
+// bind review textareas
+['a','b','c'].forEach(function(k){
+  $('rv-'+k).addEventListener('input',function(){state.review[k]=this.value;save()});
+});
+save();
+window.addEventListener('pagehide',function(){if(tm.running)timerPause()});
+})();
+</script>
+</body>
+</html>
