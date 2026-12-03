@@ -1,0 +1,7 @@
+# GitHub requests a review from the owner for every pull request.
+# With one maintainer, do not require approvals in branch protection:
+# the owner cannot approve their own pull request. See docs/DEVELOPMENT.md.
+*                       @alexbaumgertner
+/.github/               @alexbaumgertner
+/CLAUDE.md              @alexbaumgertner
+/AGENTS.md              @alexbaumgertner

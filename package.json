@@ -1,0 +1,13 @@
+{
+  "name": "adhd-tracker",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Focus Week: a one-page tracker for a 7-day experiment with evidence-based ADHD habits.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node tests/check.mjs"
+  }
+}
