@@ -170,10 +170,12 @@ jobs:
           include_comments_by_actor: ${{ github.repository_owner }}
           # Change the model per run: write `@claude` with a request to use opus, or edit this line.
           # `acceptEdits` makes --allowedTools a strict list: other commands are refused.
+          # The agent may run `node` only for the dependency check and for one-off scripts in app/scripts/.
+          # The agent may read the pnpm version and look up package versions (`pnpm view`).
           # The page needs no web access, so web tools are off.
           claude_args: |
             --model sonnet
             --max-turns 60
             --permission-mode acceptEdits
-            --allowedTools "Bash(npm test),Bash(node tests/check.mjs),Bash(node --check:*),Bash(pnpm -C app check),Bash(pnpm -C app build),Bash(pnpm -C app test:*),Bash(pnpm -C app add:*),Bash(pnpm -C app install:*),Bash(gh pr create:*),Bash(gh pr view:*),Bash(gh pr comment:*),Bash(gh issue view:*),Bash(gh issue comment:*)"
+            --allowedTools "Bash(npm test),Bash(node tests/check.mjs),Bash(node --check:*),Bash(pnpm -C app check),Bash(pnpm -C app build),Bash(pnpm -C app test:*),Bash(pnpm -C app add:*),Bash(pnpm -C app install:*),Bash(pnpm --version),Bash(pnpm -v),Bash(pnpm view:*),Bash(node scripts/check-deps.mjs),Bash(node app/scripts/*),Bash(gh pr create:*),Bash(gh pr view:*),Bash(gh pr comment:*),Bash(gh issue view:*),Bash(gh issue comment:*)"
             --disallowedTools "WebFetch,WebSearch"
