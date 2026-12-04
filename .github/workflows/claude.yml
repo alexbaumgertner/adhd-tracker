@@ -137,14 +137,21 @@ jobs:
           fetch-depth: 1
 
       # The agent needs Node.js and pnpm to run the checks of the app in app/.
-      # These steps do nothing while app/package.json does not exist.
+      # Both are always set up, because the agent can create app/package.json
+      # during the run. If the app does not exist yet, pnpm 10 is installed.
+      # pnpm then uses the version in "packageManager" of app/package.json.
       - name: Set up Node.js
-        if: hashFiles('app/package.json') != ''
         uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
 
-      - name: Set up pnpm
+      - name: Set up pnpm (the app does not exist yet)
+        if: hashFiles('app/package.json') == ''
+        uses: pnpm/action-setup@v6
+        with:
+          version: 10
+
+      - name: Set up pnpm (the version of the app)
         if: hashFiles('app/package.json') != ''
         uses: pnpm/action-setup@v6
         with:

@@ -55,7 +55,7 @@ These rules apply to the legacy page `index.html` only.
 
 ## Translations
 
-- All texts live in the JSON block `<script type="application/json" id="i18n-data">`. Languages: `en`, `ru`, `uk`, `tr`, `de`.
+- The texts of the legacy page live in the JSON block `<script type="application/json" id="i18n-data">`. The new app keeps its texts in `app/src/i18n/<lang>.json`. All other rules in this section apply to both. Languages: `en`, `ru`, `uk`, `tr`, `de`.
 - Every new or changed text needs a value in all 5 languages, with the same key, the same type (string or array), the same array length and the same `{placeholders}`.
 - Do not write sentences that depend on a plural form. Write "Days done: {n}", not "{n} days done".
 - Address the user informally: ru "ты", uk "ти", de "du", tr "sen". Use short, plain sentences.
@@ -81,7 +81,7 @@ These rules apply to the legacy page `index.html` only.
 
 - One issue, one pull request. Branch from `main`. Do not change files that the issue does not need. Do not reformat unrelated code.
 - The description has these parts: `Closes #<n>`; "What changed" (bullets); "Please check" (deviations from the issue, new dependencies, anything you did not finish, translations you are not sure about). Keep it short.
-- Add no new dependency. If the issue needs one, write a question and stop.
+- Add no new dependency to `index.html`. In `app/`, add only a package from `app/deps-allowlist.json` (see "New app in app/"). If the issue needs any other package, write a question and stop.
 - The final comment is 10 lines or fewer: what changed, what you did not do, the check results. Do not recap your steps.
 
 ## Review comments
