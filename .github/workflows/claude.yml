@@ -136,6 +136,24 @@ jobs:
         with:
           fetch-depth: 1
 
+      # The agent needs Node.js and pnpm to run the checks of the app in app/.
+      # These steps do nothing while app/package.json does not exist.
+      - name: Set up Node.js
+        if: hashFiles('app/package.json') != ''
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+
+      - name: Set up pnpm
+        if: hashFiles('app/package.json') != ''
+        uses: pnpm/action-setup@v6
+        with:
+          package_json_file: app/package.json
+
+      - name: Install the packages of the app
+        if: hashFiles('app/package.json') != ''
+        run: pnpm -C app install --frozen-lockfile
+
       - name: Run Claude Code
         uses: anthropics/claude-code-action@v1
         with:
@@ -150,5 +168,5 @@ jobs:
             --model sonnet
             --max-turns 60
             --permission-mode acceptEdits
-            --allowedTools "Bash(npm test),Bash(node tests/check.mjs),Bash(node --check:*),Bash(gh pr create:*),Bash(gh pr view:*),Bash(gh pr comment:*),Bash(gh issue view:*),Bash(gh issue comment:*)"
+            --allowedTools "Bash(npm test),Bash(node tests/check.mjs),Bash(node --check:*),Bash(pnpm -C app check),Bash(pnpm -C app build),Bash(pnpm -C app test:*),Bash(pnpm -C app add:*),Bash(pnpm -C app install:*),Bash(gh pr create:*),Bash(gh pr view:*),Bash(gh pr comment:*),Bash(gh issue view:*),Bash(gh issue comment:*)"
             --disallowedTools "WebFetch,WebSearch"

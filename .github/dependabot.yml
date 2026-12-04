@@ -6,3 +6,15 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+  # Keep the packages of the new app in app/ up to date.
+  # One pull request for all minor and patch updates. Major updates come alone.
+  - package-ecosystem: npm
+    directory: /app
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch

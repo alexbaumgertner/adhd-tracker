@@ -1,0 +1,19 @@
+{
+  "dependencies": [
+    "react",
+    "react-dom",
+    "zod"
+  ],
+  "devDependencies": [
+    "typescript",
+    "vite",
+    "@vitejs/plugin-react",
+    "vitest",
+    "jsdom",
+    "@testing-library/react",
+    "@testing-library/user-event",
+    "@types/react",
+    "@types/react-dom",
+    "@types/node"
+  ]
+}

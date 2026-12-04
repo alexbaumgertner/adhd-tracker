@@ -33,12 +33,25 @@ This is a personal project: "Focus Week", a one-page tracker for a 7-day experim
 
 ## Stack and constraints
 
+These rules apply to the legacy page `index.html` only.
+
 - One file: `index.html`. Vanilla JavaScript, no framework, no build step, no dependencies. The page must work when the owner opens the file from disk (`file://`).
 - Keep the file under 400 KB.
 - Keep the page fast and calm: no animations that distract, no pop-ups. Never use `alert`, `confirm` or `prompt`. Use in-page dialogs.
 - Every `localStorage` read and write is inside `try/catch`.
 - A change to the saved data format needs a migration. Old saved data must still load. The storage key is `focusWeek.v1`: keep it, or add a new version and a migration.
 - Accessibility: use semantic HTML, real `button` elements, visible focus, `aria-label` on icon-only controls, and enough color contrast in light and dark theme.
+
+## New app in app/ (migration)
+
+- Stack: React 19, Vite, TypeScript (strict), Vitest, pnpm. Use no other framework.
+- Add a dependency only if it is in `app/deps-allowlist.json`. Pin the exact version. Otherwise write a question and stop.
+- All reads and writes of saved data go through the storage adapter in `app/src/storage/`. Never call `localStorage` in another place. Every access is in `try/catch`.
+- The folder `app/src/core/` has pure functions. It never uses `document`, `window` or `localStorage`.
+- Keep the storage key `focusWeek.v1` and its format until the issue for format v2.
+- Texts live in `app/src/i18n/<lang>.json`. Every text change needs all 5 languages. The translation test must pass.
+- All other rules apply to the new app: no network access, no `alert`, `confirm` or `prompt`, mobile first, accessibility, English, Simplified Technical English.
+- Run `pnpm -C app check` once before each push.
 
 ## Translations
 
