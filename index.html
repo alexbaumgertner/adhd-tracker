@@ -59,6 +59,9 @@ p,li,label,td,th,h1,h2,h3,summary,.hint,.btn,.dl,.card{overflow-wrap:anywhere}
 .btn.sm{min-height:44px;padding:4px 12px}
 input[type=text],input[type=number],input[type=time],input[type=date],select,textarea{
   min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);width:100%;font-size:16px}
+/* iOS Safari ignores width on date and time inputs unless the native look is off. */
+input[type=time],input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;box-sizing:border-box;line-height:1.2}
+input[type=time]::-webkit-date-and-time-value,input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.2em}
 select{width:auto;max-width:100%}
 textarea{resize:vertical;min-height:84px}
 label{font-size:.875rem;color:var(--muted)}
@@ -118,7 +121,9 @@ details.card>div{padding:0 16px 14px}
 .mini button{min-height:44px;min-width:0;font-size:.62rem;border:2px dashed var(--line);background:var(--surface);border-radius:6px;padding:0;line-height:1.1;hyphens:none;overflow-wrap:normal}
 .mini button[aria-pressed=true]{border:2px solid var(--ok);background:var(--okbg);color:var(--ok);font-weight:700}
 .mini button:disabled{opacity:.45;cursor:not-allowed}
-.sub-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:8px;margin:10px 0}
+.sub-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:8px;margin:10px 0;align-items:end}
+.sub-fields>*{min-width:0}
+@media(max-width:600px){.sub-fields{grid-template-columns:1fr}}
 .link{font-size:.875rem}
 .link a{display:inline-block;padding:10px 0}
 .list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
@@ -138,6 +143,7 @@ label.chk input{width:24px;height:24px;margin:0;accent-color:var(--accent)}
 .trow textarea{min-height:60px}
 .slrow{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface2);display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr))}
 .slrow label,.trow label{display:block;min-width:0}
+.slrow>*{min-width:0}
 .slrow .dn{font-weight:600;grid-column:1/-1}
 .slrow .dn.today{color:var(--accent)}
 .stat{font-weight:600}
