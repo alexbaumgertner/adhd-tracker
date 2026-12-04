@@ -173,9 +173,8 @@ jobs:
           # The agent may run `node` only for the dependency check and for one-off scripts in app/scripts/.
           # The agent may read the pnpm version and look up package versions (`pnpm view`).
           # The page needs no web access, so web tools are off.
-          # TEMPORARY: the model is opus for issue #5 (data core). Change it back to sonnet after the run.
           claude_args: |
-            --model opus
+            --model sonnet
             --max-turns 60
             --permission-mode acceptEdits
             --allowedTools "Bash(npm test),Bash(node tests/check.mjs),Bash(node --check:*),Bash(pnpm -C app check),Bash(pnpm -C app build),Bash(pnpm -C app test:*),Bash(pnpm -C app add:*),Bash(pnpm -C app install:*),Bash(pnpm --version),Bash(pnpm -v),Bash(pnpm view:*),Bash(node scripts/check-deps.mjs),Bash(node app/scripts/*),Bash(gh pr create:*),Bash(gh pr view:*),Bash(gh pr comment:*),Bash(gh issue view:*),Bash(gh issue comment:*)"
