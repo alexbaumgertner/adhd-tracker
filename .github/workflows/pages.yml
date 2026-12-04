@@ -23,16 +23,16 @@ jobs:
           node-version-file: .nvmrc
       - run: npm test
 
-  deploy:
+  # The site is built and uploaded in one job and deployed in another job.
+  # In one job, `deploy-pages` can run before GitHub lists the new artifact
+  # ("Found 0 artifact(s)"). A re-run in the same job also uploads a second
+  # artifact with the same name. A separate job avoids both problems.
+  build:
     needs: check
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7
@@ -72,6 +72,18 @@ jobs:
         with:
           path: _site
 
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy the site
         id: deployment
         uses: actions/deploy-pages@v5
