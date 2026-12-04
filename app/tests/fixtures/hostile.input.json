@@ -1,0 +1,44 @@
+{
+  "v": "banana",
+  "lang": "xx",
+  "theme": "neon",
+  "howOpen": "yes",
+  "weekStart": "not a date",
+  "active": "all",
+  "keep": [true],
+  "marks": {
+    "planner": "ddddddd",
+    "sleep-anchor": ["x", "d", 7, null, "m", "s", "dd", "d", "d"],
+    "next-step": { "0": "d" },
+    "unknown-tech": ["d", "d"]
+  },
+  "planner": [[1, 0, "x"], "bad", null, [true], [], [0, 0, 0, 0, 0], {}, [true, true, true]],
+  "settings": { "wake": "7:00", "pm": "25:99", "pmid": 1245, "pe": null, "extra": "10:00" },
+  "ifthen": [42, null, "Mine", "fourth"],
+  "timer": {
+    "base": "200",
+    "blocks": { "2026-12-01": "2", "bad": 5, "2026-12-02": -1, "2026-12-03": 0, "2026-12-04": "x" },
+    "results": [null, "x", { "date": "bad", "ok": true }, { "date": "2026-12-01", "ok": "yes", "extra": 1 }, { "date": "2026-12-02" }],
+    "extra": true
+  },
+  "parking": [null, "text", { "text": 5 }, { "text": "Keep me", "id": 7, "done": "yes" }, { "text": "No id" }, { "text": "", "id": "" }],
+  "estimates": [null, 5, { "task": 12, "est": "30", "act": "abc" }, { "est": "", "act": null }, [1, 2], { "id": "e", "task": "T", "est": -5, "act": 0 }],
+  "thoughts": [{ "date": "2026-02-31", "sit": 5 }, { "date": "x", "auto": null, "id": "keep" }, "s", null],
+  "sleep": [
+    { "bed": "23:00", "wake": "7", "score": 6, "wakings": 0, "notes": { "a": 1 } },
+    null,
+    { "score": 3, "wake": "07:05" },
+    "x",
+    [],
+    { "score": "5", "bed": "1:5" }
+  ],
+  "review": { "a": 1, "b": "ok", "d": "extra" },
+  "past": [
+    { "start": "bad" },
+    { "start": "2026-11-02", "pct": "40", "techs": [{ "id": 1 }, "s", { "id": "planner", "name": "Planner", "pct": "x" }] },
+    { "start": "2026-11-09", "end": "x", "techs": "no" },
+    null
+  ],
+  "unknownKey": { "deep": [1, 2, 3] },
+  "__proto__": { "polluted": true }
+}

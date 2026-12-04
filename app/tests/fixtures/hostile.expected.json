@@ -1,0 +1,115 @@
+{
+  "v": 1,
+  "lang": "en",
+  "theme": "auto",
+  "howOpen": true,
+  "weekStart": "2026-11-30",
+  "active": {
+    "sleep-anchor": true,
+    "planner": true,
+    "time-estimate": true,
+    "next-step": true,
+    "distraction-delay": false,
+    "stimulus-control": false,
+    "wip-limit": false,
+    "if-then": false,
+    "reward-after": false,
+    "abc-priorities": false,
+    "visualize": false,
+    "thought-record": false,
+    "mindfulness": false,
+    "movement-break": false,
+    "bad-day": false
+  },
+  "keep": {
+    "sleep-anchor": true,
+    "planner": true,
+    "time-estimate": true,
+    "next-step": true,
+    "distraction-delay": true,
+    "stimulus-control": true,
+    "wip-limit": true,
+    "if-then": true,
+    "reward-after": true,
+    "abc-priorities": true,
+    "visualize": true,
+    "thought-record": true,
+    "mindfulness": true,
+    "movement-break": true,
+    "bad-day": true
+  },
+  "marks": {
+    "sleep-anchor": ["", "d", "", "", "m", "s", ""],
+    "planner": ["", "", "", "", "", "", ""],
+    "time-estimate": ["", "", "", "", "", "", ""],
+    "next-step": ["", "", "", "", "", "", ""],
+    "distraction-delay": ["", "", "", "", "", "", ""],
+    "stimulus-control": ["", "", "", "", "", "", ""],
+    "wip-limit": ["", "", "", "", "", "", ""],
+    "if-then": ["", "", "", "", "", "", ""],
+    "reward-after": ["", "", "", "", "", "", ""],
+    "abc-priorities": ["", "", "", "", "", "", ""],
+    "visualize": ["", "", "", "", "", "", ""],
+    "thought-record": ["", "", "", "", "", "", ""],
+    "mindfulness": ["", "", "", "", "", "", ""],
+    "movement-break": ["", "", "", "", "", "", ""],
+    "bad-day": ["", "", "", "", "", "", ""]
+  },
+  "planner": [
+    [true, false, true],
+    [false, false, false],
+    [false, false, false],
+    [true, false, false],
+    [false, false, false],
+    [false, false, false],
+    [false, false, false]
+  ],
+  "settings": { "wake": "7:00", "pm": "25:99", "pmid": "12:45", "pe": "21:45" },
+  "ifthen": [null, null, "Mine"],
+  "timer": {
+    "base": 15,
+    "blocks": { "2026-12-01": 2 },
+    "results": [
+      { "date": "2026-12-01", "ok": true },
+      { "date": "2026-12-02", "ok": false }
+    ]
+  },
+  "parking": [
+    { "id": "7", "text": "Keep me", "done": true },
+    { "id": "uid-1", "text": "No id", "done": false },
+    { "id": "uid-2", "text": "", "done": false }
+  ],
+  "estimates": [
+    { "id": "uid-3", "task": "12", "est": 30, "act": "" },
+    { "id": "uid-4", "task": "", "est": "", "act": "" },
+    { "id": "uid-5", "task": "", "est": "", "act": "" },
+    { "id": "e", "task": "T", "est": -5, "act": "" }
+  ],
+  "thoughts": [
+    { "id": "uid-6", "date": "2026-02-31", "sit": "5", "auto": "", "real": "" },
+    { "id": "keep", "date": "2026-12-02", "sit": "", "auto": "", "real": "" }
+  ],
+  "sleep": [
+    { "bed": "23:00", "wake": "", "wakings": "", "score": "", "notes": "[object Object]" },
+    { "bed": "", "wake": "", "wakings": "", "score": "", "notes": "" },
+    { "bed": "", "wake": "07:05", "wakings": "", "score": "3", "notes": "" },
+    { "bed": "", "wake": "", "wakings": "", "score": "", "notes": "" },
+    { "bed": "", "wake": "", "wakings": "", "score": "", "notes": "" },
+    { "bed": "", "wake": "", "wakings": "", "score": "5", "notes": "" },
+    { "bed": "", "wake": "", "wakings": "", "score": "", "notes": "" }
+  ],
+  "review": { "a": "", "b": "ok", "c": "" },
+  "past": [
+    {
+      "start": "2026-11-02",
+      "end": "2026-11-08",
+      "pct": 40,
+      "techs": [
+        { "id": "1", "name": "undefined", "pct": 0 },
+        { "id": "undefined", "name": "undefined", "pct": 0 },
+        { "id": "planner", "name": "Planner", "pct": 0 }
+      ]
+    },
+    { "start": "2026-11-09", "end": "2026-11-15", "pct": 0, "techs": [] }
+  ]
+}

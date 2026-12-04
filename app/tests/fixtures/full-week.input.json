@@ -1,0 +1,114 @@
+{
+  "v": 1,
+  "lang": "de",
+  "theme": "dark",
+  "howOpen": false,
+  "weekStart": "2026-11-23",
+  "active": {
+    "sleep-anchor": true,
+    "planner": true,
+    "time-estimate": true,
+    "next-step": true,
+    "distraction-delay": true,
+    "stimulus-control": false,
+    "wip-limit": false,
+    "if-then": true,
+    "reward-after": false,
+    "abc-priorities": false,
+    "visualize": false,
+    "thought-record": false,
+    "mindfulness": false,
+    "movement-break": false,
+    "bad-day": false
+  },
+  "keep": {
+    "sleep-anchor": true,
+    "planner": true,
+    "time-estimate": false,
+    "next-step": true,
+    "distraction-delay": true,
+    "stimulus-control": true,
+    "wip-limit": true,
+    "if-then": true,
+    "reward-after": true,
+    "abc-priorities": true,
+    "visualize": true,
+    "thought-record": true,
+    "mindfulness": true,
+    "movement-break": true,
+    "bad-day": true
+  },
+  "marks": {
+    "sleep-anchor": ["d", "d", "m", "s", "d", "", ""],
+    "planner": ["", "", "", "", "", "", ""],
+    "time-estimate": ["d", "m", "m", "", "s", "s", ""],
+    "next-step": ["d", "d", "d", "d", "d", "d", "d"],
+    "distraction-delay": ["s", "s", "s", "", "", "", ""],
+    "stimulus-control": ["", "", "", "", "", "", ""],
+    "wip-limit": ["", "", "", "", "", "", ""],
+    "if-then": ["m", "", "d", "", "m", "", ""],
+    "reward-after": ["", "", "", "", "", "", ""],
+    "abc-priorities": ["", "", "", "", "", "", ""],
+    "visualize": ["", "", "", "", "", "", ""],
+    "thought-record": ["", "", "", "", "", "", ""],
+    "mindfulness": ["", "", "", "", "", "", ""],
+    "movement-break": ["", "", "", "", "", "", ""],
+    "bad-day": ["", "", "", "", "", "", ""]
+  },
+  "planner": [
+    [true, true, true],
+    [true, true, false],
+    [true, false, false],
+    [false, false, false],
+    [false, true, true],
+    [false, false, true],
+    [false, false, false]
+  ],
+  "settings": { "wake": "06:30", "pm": "06:45", "pmid": "13:00", "pe": "22:00" },
+  "ifthen": [null, "If the alarm rings, then I stand up.", null],
+  "timer": {
+    "base": 20,
+    "blocks": { "2026-11-23": 3, "2026-11-24": 1, "2026-11-26": 4 },
+    "results": [
+      { "date": "2026-11-23", "ok": true },
+      { "date": "2026-11-23", "ok": true },
+      { "date": "2026-11-24", "ok": false },
+      { "date": "2026-11-26", "ok": true },
+      { "date": "2026-11-26", "ok": true },
+      { "date": "2026-11-26", "ok": true }
+    ]
+  },
+  "parking": [
+    { "id": "p1", "text": "Check the bike tyres", "done": false },
+    { "id": "p2", "text": "Look up the bus times", "done": true }
+  ],
+  "estimates": [
+    { "id": "e1", "task": "Write the report", "est": 30, "act": 45 },
+    { "id": "e2", "task": "Answer mail", "est": 10, "act": 20 },
+    { "id": "e3", "task": "Plan the week", "est": 15, "act": "" }
+  ],
+  "thoughts": [
+    { "id": "t1", "date": "2026-11-25", "sit": "Late for a call", "auto": "I always fail", "real": "I was on time for the other calls" }
+  ],
+  "sleep": [
+    { "bed": "23:00", "wake": "06:30", "wakings": "1", "score": "4", "notes": "" },
+    { "bed": "23:30", "wake": "06:40", "wakings": "0", "score": "3", "notes": "" },
+    { "bed": "00:15", "wake": "07:00", "wakings": "2", "score": "2", "notes": "Late film" },
+    { "bed": "22:45", "wake": "06:20", "wakings": "", "score": "5", "notes": "" },
+    { "bed": "", "wake": "", "wakings": "", "score": "", "notes": "" },
+    { "bed": "", "wake": "", "wakings": "", "score": "", "notes": "" },
+    { "bed": "", "wake": "", "wakings": "", "score": "", "notes": "" }
+  ],
+  "review": { "a": "The timer helped.", "b": "Evenings were hard.", "c": "Keep the planner." },
+  "past": [
+    {
+      "start": "2026-11-16",
+      "end": "2026-11-22",
+      "pct": 52,
+      "techs": [
+        { "id": "sleep-anchor", "name": "Sleep anchor", "pct": 71 },
+        { "id": "planner", "name": "Planner", "pct": 43 }
+      ]
+    }
+  ]
+}

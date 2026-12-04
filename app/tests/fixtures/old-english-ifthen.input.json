@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "lang": "ru",
+  "weekStart": "2026-11-30",
+  "ifthen": [
+    "If it is 9:00 on a workday and my coffee is ready, then I open my next-step note and start the timer.",
+    "If I skip the morning, then I start at noon.",
+    "If I reach for video or social media, then I write it in the parking lot."
+  ],
+  "marks": { "planner": ["d", "d", "d", "d", "d", "d", "d"], "sleep-anchor": ["d", "m"] },
+  "timer": { "base": 25, "blocks": {}, "results": [] }
+}
