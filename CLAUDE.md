@@ -33,6 +33,8 @@ This is a personal project: "Focus Week", a one-page tracker for a 7-day experim
 
 ## Stack and constraints
 
+These rules apply to the legacy page `index.html` only.
+
 - One file: `index.html`. Vanilla JavaScript, no framework, no build step, no dependencies. The page must work when the owner opens the file from disk (`file://`).
 - Keep the file under 400 KB.
 - Keep the page fast and calm: no animations that distract, no pop-ups. Never use `alert`, `confirm` or `prompt`. Use in-page dialogs.
@@ -40,9 +42,20 @@ This is a personal project: "Focus Week", a one-page tracker for a 7-day experim
 - A change to the saved data format needs a migration. Old saved data must still load. The storage key is `focusWeek.v1`: keep it, or add a new version and a migration.
 - Accessibility: use semantic HTML, real `button` elements, visible focus, `aria-label` on icon-only controls, and enough color contrast in light and dark theme.
 
+## New app in app/ (migration)
+
+- Stack: React 19, Vite, TypeScript (strict), Vitest, pnpm. Use no other framework.
+- Add a dependency only if it is in `app/deps-allowlist.json`. Pin the exact version. Otherwise write a question and stop.
+- All reads and writes of saved data go through the storage adapter in `app/src/storage/`. Never call `localStorage` in another place. Every access is in `try/catch`.
+- The folder `app/src/core/` has pure functions. It never uses `document`, `window` or `localStorage`.
+- Keep the storage key `focusWeek.v1` and its format until the issue for format v2.
+- Texts live in `app/src/i18n/<lang>.json`. Every text change needs all 5 languages. The translation test must pass.
+- All other rules apply to the new app: no network access, no `alert`, `confirm` or `prompt`, mobile first, accessibility, English, Simplified Technical English.
+- Run `pnpm -C app check` once before each push.
+
 ## Translations
 
-- All texts live in the JSON block `<script type="application/json" id="i18n-data">`. Languages: `en`, `ru`, `uk`, `tr`, `de`.
+- The texts of the legacy page live in the JSON block `<script type="application/json" id="i18n-data">`. The new app keeps its texts in `app/src/i18n/<lang>.json`. All other rules in this section apply to both. Languages: `en`, `ru`, `uk`, `tr`, `de`.
 - Every new or changed text needs a value in all 5 languages, with the same key, the same type (string or array), the same array length and the same `{placeholders}`.
 - Do not write sentences that depend on a plural form. Write "Days done: {n}", not "{n} days done".
 - Address the user informally: ru "ты", uk "ти", de "du", tr "sen". Use short, plain sentences.
@@ -68,7 +81,7 @@ This is a personal project: "Focus Week", a one-page tracker for a 7-day experim
 
 - One issue, one pull request. Branch from `main`. Do not change files that the issue does not need. Do not reformat unrelated code.
 - The description has these parts: `Closes #<n>`; "What changed" (bullets); "Please check" (deviations from the issue, new dependencies, anything you did not finish, translations you are not sure about). Keep it short.
-- Add no new dependency. If the issue needs one, write a question and stop.
+- Add no new dependency to `index.html`. In `app/`, add only a package from `app/deps-allowlist.json` (see "New app in app/"). If the issue needs any other package, write a question and stop.
 - The final comment is 10 lines or fewer: what changed, what you did not do, the check results. Do not recap your steps.
 
 ## Review comments

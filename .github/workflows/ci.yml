@@ -17,3 +17,29 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: npm test
+
+  # Checks the new app in app/. It passes at once while app/package.json does not exist.
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - name: Check the dependencies
+        run: node scripts/check-deps.mjs
+      - name: Set up pnpm
+        if: hashFiles('app/package.json') != ''
+        uses: pnpm/action-setup@v6
+        with:
+          package_json_file: app/package.json
+      - name: Install the packages
+        if: hashFiles('app/package.json') != ''
+        run: pnpm -C app install --frozen-lockfile
+      - name: Check the app
+        if: hashFiles('app/package.json') != ''
+        run: pnpm -C app check
+      - name: Build the app
+        if: hashFiles('app/package.json') != ''
+        run: pnpm -C app build
