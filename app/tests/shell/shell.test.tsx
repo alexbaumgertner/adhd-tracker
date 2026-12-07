@@ -169,7 +169,7 @@ describe('Nav', () => {
     document.body.insertAdjacentHTML('beforeend', '<section id="tools"></section>');
     render(<Nav />);
     const target = document.getElementById('tools') as HTMLElement;
-    act(() => callback([{ isIntersecting: true, target } as IntersectionObserverEntry], {} as IntersectionObserver));
+    act(() => callback([{ isIntersecting: true, target } as unknown as IntersectionObserverEntry], {} as IntersectionObserver));
     expect(screen.getByRole('link', { name: 'Tools' }).getAttribute('aria-current')).toBe('true');
     expect(screen.getByRole('link', { name: 'Today' }).hasAttribute('aria-current')).toBe(false);
     target.remove();
