@@ -36,7 +36,11 @@ export function detectLang(languages?: readonly string[]): Lang {
   return 'en';
 }
 
+// Only the newest `setLang` call may change the language. A slow older load must not win.
+let latestRequest = 0;
+
 export async function setLang(lang: Lang): Promise<void> {
+  const request = ++latestRequest;
   if (!dicts[lang] && lang !== 'en') {
     try {
       dicts[lang] = (await loaders[lang]()).default;
@@ -44,6 +48,7 @@ export async function setLang(lang: Lang): Promise<void> {
       return; // Keep the current language when the file does not load.
     }
   }
+  if (request !== latestRequest) return;
   current = lang;
 }
 
