@@ -141,7 +141,7 @@ jobs:
       # during the run. If the app does not exist yet, pnpm 10 is installed.
       # pnpm then uses the version in "packageManager" of app/package.json.
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
 
